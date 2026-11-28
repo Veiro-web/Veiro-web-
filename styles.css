@@ -3140,7 +3140,7 @@ section[id] {
 }
 
 /* Tablety w pionie: sześć linków nie mieści się obok logo — jak na telefonie zostaje przycisk wyceny */
-@media (min-width: 721px) and (max-width: 900px) {
+@media (min-width: 721px) and (max-width: 960px) {
   .nav-links {
     display: none;
   }
