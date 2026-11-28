@@ -912,7 +912,7 @@ section[id] {
 .accordion-horizontal {
   flex-direction: row;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   align-items: start;
   gap: 12px;
 }
@@ -3017,5 +3017,108 @@ section[id] {
 @media (max-width: 960px) {
   .footer-areas-list {
     justify-content: center;
+  }
+}
+
+
+/* ===== Cztery karty usług w sekcji "Wybierz rodzaj sprzątania" ===== */
+.cleaning-types-grid.cleaning-types-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.cleaning-types-grid-4 .cleaning-type-card {
+  padding: 30px 22px;
+}
+
+.cleaning-types-grid-4 .cleaning-type-card:nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+@media (max-width: 1100px) {
+  .cleaning-types-grid.cleaning-types-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 960px) {
+  .cleaning-types-grid.cleaning-types-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Sekcja SEO na stronie głównej (seo-) ===== */
+.seo-section {
+  padding: 96px 0;
+  background: var(--bg-alt);
+}
+
+.seo-section .section-title {
+  margin-bottom: 40px;
+}
+
+.seo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.seo-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 32px 30px;
+}
+
+.seo-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.seo-card p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.seo-card a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.seo-card a:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 860px) {
+  .seo-section {
+    padding: 72px 0;
+  }
+
+  .seo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dodatkowy link w menu — węższy odstęp na ekranach średnich */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .nav,
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav {
+    font-size: 0.88rem;
+  }
+
+  .nav-cta {
+    padding: 10px 16px;
   }
 }
