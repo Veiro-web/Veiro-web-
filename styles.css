@@ -3107,18 +3107,41 @@ section[id] {
   }
 }
 
-/* Dodatkowy link w menu — węższy odstęp na ekranach średnich */
+/* Dodatkowy link w menu ("Mycie okien") — linki nie łamią się na dwie linie,
+   a odstępy maleją na węższych ekranach */
+@media (min-width: 721px) {
+  .nav,
+  .nav-links {
+    gap: 22px;
+  }
+
+  .nav a {
+    white-space: nowrap;
+  }
+}
+
 @media (min-width: 721px) and (max-width: 1100px) {
   .nav,
   .nav-links {
-    gap: 16px;
+    gap: 14px;
   }
 
   .nav {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
   .nav-cta {
-    padding: 10px 16px;
+    padding: 10px 14px;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+  }
+}
+
+/* Tablety w pionie: sześć linków nie mieści się obok logo — jak na telefonie zostaje przycisk wyceny */
+@media (min-width: 721px) and (max-width: 900px) {
+  .nav-links {
+    display: none;
   }
 }
