@@ -1788,7 +1788,7 @@ section[id] {
     gap: 16px;
   }
 
-  /* Na telefonie chowamy linki tekstowe — zostaje logo i przycisk CTA, blisko siebie */
+  /* Na telefonie pełne menu zastępują dwa skróty do ważnych podstron. */
   .nav-links {
     display: none;
   }
@@ -3139,7 +3139,7 @@ section[id] {
   }
 }
 
-/* Tablety w pionie: sześć linków nie mieści się obok logo — jak na telefonie zostaje przycisk wyceny */
+/* Na tabletach w pionie pełne menu zastępują dwa krótkie skróty. */
 @media (min-width: 721px) and (max-width: 960px) {
   .nav-links {
     display: none;
@@ -3236,5 +3236,100 @@ section[id] {
 
   section[id] {
     scroll-margin-top: 116px;
+  }
+}
+
+
+/* ===== Nagłówek mobilny i stały skrót kontaktowy ===== */
+@media (min-width: 390px) and (max-width: 720px) {
+  .header-inner {
+    height: 64px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    gap: 6px;
+    font-size: 0.85rem;
+  }
+
+  .logo-img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .nav-mobile-links {
+    width: auto;
+    gap: 6px;
+  }
+
+  .nav-mobile-links a {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 0.72rem;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+.floating-contact-link {
+  position: fixed;
+  z-index: 95;
+  left: calc(env(safe-area-inset-left, 0px) + 20px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(15, 29, 51, 0.16);
+  border-radius: 50%;
+  background: var(--gold-light);
+  color: var(--navy);
+  box-shadow: 0 8px 24px rgba(7, 15, 28, 0.24);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-contact-link svg {
+  width: 25px;
+  height: 25px;
+}
+
+.floating-contact-link:hover {
+  background: var(--navy);
+  color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(7, 15, 28, 0.3);
+}
+
+.floating-contact-link:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .floating-contact-link {
+    left: calc(env(safe-area-inset-left, 0px) + 16px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-contact-link {
+    transition: none;
   }
 }
