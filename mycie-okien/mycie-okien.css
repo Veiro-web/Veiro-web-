@@ -21,6 +21,8 @@
 
 .service-hero .mo-photo {
   position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;

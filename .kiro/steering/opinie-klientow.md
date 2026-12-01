@@ -29,7 +29,7 @@ Używane w sekcji "Opinie i realizacje" na stronie głównej.
 - Treść: "Thorough and professional. Did a great job of cleaning. I recommend."
 
 ## Realizacje (zdjęcia)
-- Zdjęcie wysprzątanej łazienki dodane jako assets/photos/realizacja-lazienka.jpg
+- Zdjęcie wysprzątanej łazienki dodane jako assets/photos/sprzatanie-lazienki-kabina-prysznicowa-umywalka.jpg
   (zoptymalizowane z oryginału 3072x4080 / 2.6 MB do 1400px / ~288 KB). Widoczne w galerii
   realizacji w sekcji "Opinie i realizacje".
 
