@@ -3277,7 +3277,7 @@ section[id] {
   .nav-mobile-links a {
     padding-right: 6px;
     padding-left: 6px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   section[id] {
@@ -3331,5 +3331,17 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   .floating-contact-link {
     transition: none;
+  }
+}
+
+
+/* Kiedy baner cookies jest otwarty, trzymaj skrót kontaktowy nad nim. */
+html.cc-active .floating-contact-link {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 240px);
+}
+
+@media (max-width: 720px) {
+  html.cc-active .floating-contact-link {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 300px);
   }
 }
