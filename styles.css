@@ -3241,50 +3241,63 @@ section[id] {
 
 
 /* ===== Nagłówek mobilny i stały skrót kontaktowy ===== */
-@media (min-width: 390px) and (max-width: 720px) {
+@media (min-width: 360px) and (max-width: 720px) {
   .header-inner {
     height: 64px;
     flex-direction: row;
     align-items: center;
-    justify-content: flex-start;
-    gap: 10px;
+    justify-content: space-between;
+    gap: 6px;
     padding-top: 0;
     padding-bottom: 0;
   }
 
   .logo {
-    flex-shrink: 0;
-    gap: 7px;
-    font-size: 1.1rem;
+    flex: 0 1 44%;
+    min-width: 0;
+    gap: 5px;
+    font-size: 0.72rem;
+    overflow: hidden;
   }
 
   .logo-img {
-    width: 36px;
-    height: 36px;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .logo-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.72rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
   .nav {
-    flex: 1;
-    width: auto;
+    flex: 0 0 54%;
+    width: 54%;
     min-width: 0;
+    overflow: hidden;
   }
 
   .nav-mobile-links {
-    width: auto;
-    gap: 4px;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    gap: 5px;
   }
 
   .nav-mobile-links a {
-    padding-right: 4px;
-    padding-left: 4px;
-    font-size: 0.72rem;
+    padding-right: 3px;
+    padding-left: 3px;
+    font-size: 0.7rem;
   }
 
   section[id] {
     scroll-margin-top: 80px;
   }
 }
-
 .floating-contact-link {
   position: fixed;
   z-index: 95;
