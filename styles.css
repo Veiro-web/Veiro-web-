@@ -3241,7 +3241,7 @@ section[id] {
 
 
 /* ===== Nagłówek mobilny i stały skrót kontaktowy ===== */
-@media (min-width: 360px) and (max-width: 720px) {
+@media (min-width: 390px) and (max-width: 720px) {
   .header-inner {
     height: 64px;
     flex-direction: row;
@@ -3253,30 +3253,30 @@ section[id] {
   }
 
   .logo {
-    flex: 0 1 44%;
+    flex: 0 0 51%;
     min-width: 0;
-    gap: 5px;
-    font-size: 0.72rem;
+    gap: 7px;
+    font-size: 1.08rem;
     overflow: hidden;
   }
 
   .logo-img {
-    flex: 0 0 30px;
-    width: 30px;
-    height: 30px;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
   }
 
   .logo-text {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 0.72rem;
+    font-size: 1.08rem;
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
 
   .nav {
-    flex: 0 0 54%;
-    width: 54%;
+    flex: 0 0 47%;
+    width: 47%;
     min-width: 0;
     overflow: hidden;
   }
@@ -3289,9 +3289,9 @@ section[id] {
   }
 
   .nav-mobile-links a {
-    padding-right: 3px;
-    padding-left: 3px;
-    font-size: 0.7rem;
+    padding-right: 4px;
+    padding-left: 4px;
+    font-size: 0.68rem;
   }
 
   section[id] {
