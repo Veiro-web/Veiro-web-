@@ -3246,21 +3246,21 @@ section[id] {
     height: 64px;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px;
+    justify-content: flex-start;
+    gap: 10px;
     padding-top: 0;
     padding-bottom: 0;
   }
 
   .logo {
     flex-shrink: 0;
-    gap: 6px;
-    font-size: 1.05rem;
+    gap: 7px;
+    font-size: 1.1rem;
   }
 
   .logo-img {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
   }
 
   .nav {
@@ -3271,13 +3271,13 @@ section[id] {
 
   .nav-mobile-links {
     width: auto;
-    gap: 6px;
+    gap: 4px;
   }
 
   .nav-mobile-links a {
-    padding-right: 6px;
-    padding-left: 6px;
-    font-size: 0.75rem;
+    padding-right: 4px;
+    padding-left: 4px;
+    font-size: 0.72rem;
   }
 
   section[id] {
