@@ -3255,7 +3255,7 @@ section[id] {
   .logo {
     flex-shrink: 0;
     gap: 6px;
-    font-size: 0.85rem;
+    font-size: 1.05rem;
   }
 
   .logo-img {
