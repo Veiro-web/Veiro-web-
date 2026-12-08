@@ -44,8 +44,6 @@ const q={
 let step=1;const form=document.querySelector('#form'),qs=document.querySelector('#questions');
 let travelKm=null,travelFee=null,selectedPlace=null,lastGeoRequestAt=0,outsideRegion=false;
 const katowiceCenter={lat:50.2649,lon:19.0238};
-let travelKm=null,travelFee=null,selectedPlace=null,lastGeoRequestAt=0,outsideRegion=false;
-const katowiceCenter={lat:50.2649,lon:19.0238};
 const locationInput=document.querySelector('#city'),distanceStatus=document.querySelector('#distance-status');
 function haversineKm(a,b){const rad=x=>x*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
 function getTravelFee(km,place){const dest=[place.name||'',place.display_name||'',place.address?.city||'',place.address?.town||''].join(' ').toLocaleLowerCase('pl-PL');if(dest.includes('częstochowa')||km>=150)return 200;if(km>=100)return 175;if(km>=70)return 150;if(km>=50)return 125;if(km>=30)return 100;if(km>=15)return 50;return 0}
