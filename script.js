@@ -400,9 +400,9 @@ form.addEventListener('submit', function (e) {
 
 // ===== Modal: "Poproś o kontakt" — zostaw numer telefonu, wysyłka przez Formspree =====
 (function () {
-  const openBtn = document.getElementById('open-callback-modal');
+  const openBtns = Array.prototype.slice.call(document.querySelectorAll('[data-callback-modal-open]'));
   const overlay = document.getElementById('callback-modal-overlay');
-  if (!openBtn || !overlay) return;
+  if (!openBtns.length || !overlay) return;
 
   const closeBtn = document.getElementById('callback-modal-close');
   const form = document.getElementById('callback-form');
@@ -424,7 +424,7 @@ form.addEventListener('submit', function (e) {
     document.body.style.overflow = '';
   }
 
-  openBtn.addEventListener('click', openModal);
+  openBtns.forEach(function (button) { button.addEventListener('click', openModal); });
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
   overlay.addEventListener('click', function (e) {
