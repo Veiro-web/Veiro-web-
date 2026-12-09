@@ -67,7 +67,7 @@ function makeEstimate(){
  if(svc==='okna')total=windowCount*50+balconyDoors*60;
  const pets=document.querySelector('[name=pets]:checked')?.value==='Tak';if(total!==null&&pets)total=Math.round(total*1.10);
  const frequency=qs.querySelector('[name=frequency]')?.value||'once',discountRate=getRecurringDiscount(svc,frequency);
- const low=total===null?null:Math.round(total*.8),high=total===null?null:Math.round(total*1.2);
+ const low=total===null?null:Math.ceil(total*.8/100)*100,high=total===null?null:Math.ceil(total*1.2/100)*100;
  if(discountRate>0&&total!==null){const lastVisit=Math.round(total*(1-discountRate));const banner=document.createElement('div');banner.className='discount-banner';banner.textContent='Rabat '+Math.round(discountRate*100)+'% przy sprzątaniu cyklicznym — naliczany przy ostatnim sprzątaniu z zestawu. Szacunkowo za ostatnią wizytę: '+Math.round(lastVisit*.8)+'–'+Math.round(lastVisit*1.2)+' zł.';box.append(banner)}
  const headline=document.createElement('p');headline.className='price';headline.textContent=total===null?'Wycena indywidualna':'Szacunkowa cena: '+low+'–'+high+' zł';box.append(headline)
 }
