@@ -3450,3 +3450,89 @@ html.cc-active .floating-contact-link {
     font-size: 0.74rem;
   }
 }
+
+
+/* Skróty kontaktowe w nagłówku na telefonie: ikony formularza, telefonu i kontaktu. */
+@media (max-width: 720px) {
+  .nav-mobile-links {
+    flex: 0 0 auto;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-mobile-links a,
+  .nav-mobile-links button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(201, 162, 75, 0.75);
+    border-radius: 10px;
+    background: var(--navy);
+    color: var(--gold-light) !important;
+    cursor: pointer;
+  }
+
+  .nav-mobile-links a:last-child,
+  .nav-mobile-links button:last-child {
+    border-color: rgba(201, 162, 75, 0.75);
+    background: var(--navy);
+    color: var(--gold-light) !important;
+  }
+
+  .nav-mobile-links svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .nav-mobile-links a:focus-visible,
+  .nav-mobile-links button:focus-visible {
+    outline: 3px solid var(--gold-light);
+    outline-offset: 2px;
+  }
+
+  .hero-actions > .btn:not(.mobile-windows-cta),
+  .hero-phone-group {
+    display: none;
+  }
+
+  .mobile-windows-cta {
+    display: inline-flex !important;
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 1px solid rgba(228, 199, 120, 0.75);
+    color: var(--white) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-mobile-links {
+    gap: 4px;
+  }
+
+  .nav-mobile-links a,
+  .nav-mobile-links button {
+    flex-basis: 36px;
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    height: 36px;
+  }
+
+  .nav-mobile-links svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+@media (min-width: 721px) {
+  .mobile-windows-cta {
+    display: none !important;
+  }
+}
