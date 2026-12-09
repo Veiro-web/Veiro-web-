@@ -3,6 +3,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // ===== Elementy formularza =====
 const form = document.getElementById('quote-form');
+if (form) {
+
 const status = document.getElementById('form-status');
 const phoneInput = document.getElementById('phone');
 const phoneWarning = document.getElementById('phone-warning');
@@ -186,6 +188,8 @@ form.addEventListener('submit', function (e) {
       submitButton.textContent = 'Wyślij zapytanie';
     });
 });
+
+}
 
 // ===== Umiarkowane animacje pojawiania się sekcji przy przewijaniu =====
 // Lekki IntersectionObserver — bez zewnętrznych bibliotek, nie obciąża strony.
