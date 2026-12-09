@@ -3358,3 +3358,95 @@ html.cc-active .floating-contact-link {
     bottom: calc(env(safe-area-inset-bottom, 0px) + 300px);
   }
 }
+
+
+/* Nagłówek mobilny: logo i skrót usługowy w jednym, zwartym wierszu. */
+@media (max-width: 720px) {
+  .header-inner {
+    height: 64px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+  }
+
+  .logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-self: auto;
+    gap: 7px;
+    font-size: 1rem;
+    overflow: hidden;
+  }
+
+  .logo-img {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .logo-text {
+    min-width: 0;
+    font-size: 1rem;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+
+  .nav {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    justify-content: flex-end;
+    overflow: visible;
+  }
+
+  .nav-mobile-links {
+    display: flex;
+    width: auto;
+    gap: 0;
+  }
+
+  .nav-mobile-links a {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 0.78rem;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-inner {
+    gap: 5px;
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .logo {
+    gap: 5px;
+  }
+
+  .logo-img {
+    flex-basis: 31px;
+    width: 31px;
+    height: 31px;
+  }
+
+  .logo-text {
+    font-size: 0.91rem;
+  }
+
+  .nav-mobile-links a {
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.74rem;
+  }
+}
