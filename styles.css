@@ -3536,3 +3536,42 @@ html.cc-active .floating-contact-link {
     display: none !important;
   }
 }
+
+
+/* Mobilny pasek szybkiego przejścia między głównymi podstronami. */
+.mobile-page-nav { display:none; }
+@media (max-width:720px) {
+  .mobile-page-nav.container {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    max-width:100%;
+    padding:0 12px 9px;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mobile-page-nav::-webkit-scrollbar { display:none; }
+  .mobile-page-nav a {
+    flex:0 0 auto;
+    min-height:34px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:6px 10px;
+    border:1px solid rgba(15,29,51,.15);
+    border-radius:9px;
+    background:#fff;
+    color:var(--navy);
+    font-size:.75rem;
+    font-weight:700;
+    line-height:1.15;
+    white-space:nowrap;
+  }
+  .mobile-page-nav a.mobile-page-nav-cta {
+    border-color:var(--gold);
+    background:var(--navy);
+    color:#fff;
+  }
+}
