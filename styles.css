@@ -3575,3 +3575,8 @@ html.cc-active .floating-contact-link {
     color:#fff;
   }
 }
+
+@media (max-width:720px) {
+  /* Na podstronach pasek nawigacji przejmuje linki; nie pokazuj starego samotnego skrótu Mycie okien. */
+  .site-header:not(:has(.nav-mobile-links[aria-label="Szybki kontakt"])) .header-inner .nav { display:none; }
+}
