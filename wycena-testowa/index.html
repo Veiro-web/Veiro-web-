@@ -55,6 +55,7 @@ function addEstimateRow(parent,label,value){const row=document.createElement('di
 const PRICE_CATEGORIES={studio:{rate:10,cabinets:150,label:'Mała kawalerka'},two:{rate:8,cabinets:70,label:'Mieszkanie 2-pokojowe'},three:{rate:6.5,cabinets:100,label:'Mieszkanie 3-pokojowe do 90 m²'},large:{rate:5.5,cabinets:100,label:'Mieszkanie powyżej 100 m²'},hundredTwoBaths:{rate:6,cabinets:100,label:'Mieszkanie 100 m², 2 łazienki'}};
 function getPriceCategory(area,baths){if(area===100&&baths===2)return PRICE_CATEGORIES.hundredTwoBaths;if(area>100)return PRICE_CATEGORIES.large;if(area<=35)return PRICE_CATEGORIES.studio;if(area<=60)return PRICE_CATEGORIES.two;return PRICE_CATEGORIES.three}
 function getPriceRate(area){const points=[[30,10],[50,8],[80,6.5],[100,6],[120,5.5]];if(area<=30)return 10;for(let i=1;i<points.length;i++){if(area<=points[i][0]){const [x0,y0]=points[i-1],[x1,y1]=points[i];return y0+(y1-y0)*(area-x0)/(x1-x0)}}return 5.5}
+function getPostRenovationRate(area){const startArea=30,endArea=120,startRate=12,endRate=7.5;if(area<=startArea)return startRate;if(area>=endArea)return endRate;return startRate+(endRate-startRate)*(area-startArea)/(endArea-startArea)}
 function getRecurringDiscount(service,frequency){if(!['regularne','dokladne'].includes(service))return 0;if(frequency==='twice')return .10;if(frequency==='weekly')return .15;return 0}
 function makeEstimate(){
  const svc=document.querySelector('[name=service]:checked').value,labels={regularne:'Sprzątanie podstawowe',dokladne:'Sprzątanie gruntowne',poremontowe:'Sprzątanie poremontowe',okna:'Mycie okien'};
@@ -65,6 +66,7 @@ function makeEstimate(){
  const balconyDoors=svc==='okna'?(document.querySelector('#balconydoors').value==='tak'?Number(document.querySelector('#balconyDoorCount').value||0):0):svc==='dokladne'?Number(qs.querySelector('[name=detailedBalconyDoors]')?.value||0):svc==='regularne'&&selectedAddons.includes('Okna')?Number(qs.querySelector('[name=addonBalconyDoors]')?.value||0):0;
  if(svc==='regularne'&&category){total=area*rate;const addonPrices={'Piekarnik':category===PRICE_CATEGORIES.studio?50:40,'Lodówka':50,'Wnętrza szafek':category.cabinets,'Góry szafek':30,'Balkon':category===PRICE_CATEGORIES.studio?80:50,'Zmywarka':30};selectedAddons.forEach(x=>{total+=addonPrices[x]||0});total+=windowCount*50+balconyDoors*60}
  if(svc==='dokladne'&&category){const deepAddons=(category===PRICE_CATEGORIES.studio?80:50)+category.cabinets+(category===PRICE_CATEGORIES.studio?50:40)+50+30;total=area*rate+deepAddons+windowCount*50+balconyDoors*60}
+ if(svc==='poremontowe')total=area*getPostRenovationRate(area)+Number(qs.querySelector('[name=windows]')?.value||0)*50;
  if(total!==null)total+=(Math.max(0,baths-1)+Math.max(0,kitchens-1))*200
  if(svc==='okna')total=windowCount*50+balconyDoors*60;
  const soilLevel=Number(qs.querySelector('.soil-slider')?.value||2),soilMultiplier=soilLevel===1?.95:soilLevel===3?1.20:1; if(total!==null)total=Math.round(total*soilMultiplier);const pets=document.querySelector('[name=pets]:checked')?.value==='Tak';if(total!==null&&pets)total=Math.round(total*1.10);
