@@ -33,7 +33,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 <link rel="stylesheet" href="/assets/cookies.css?v=1">
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cde91d074a4e402f97309ad45cde456e"}'></script>
@@ -61,9 +61,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a href="/mycie-okien/">Mycie okien</a>
           <a href="/Nasza-historia/">Nasza historia</a>
         </div>
-        <div class="nav-mobile-links" aria-label="Skróty do ważnych podstron">
-          
-          <a href="/mycie-okien/">Mycie okien</a>
+        <div class="nav-mobile-links" aria-label="Szybki kontakt">
+          <a href="/formularz/" aria-label="Przejdź do formularza" title="Formularz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>
+          </a>
+          <a href="tel:+48516377014" aria-label="Zadzwoń: 516 377 014" title="Zadzwoń">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h3l1.4 4-2 1.6a11.5 11.5 0 0 0 5.6 5.6l1.6-2 4 1.4v3a1.4 1.4 0 0 1-1.5 1.4A16 16 0 0 1 4.6 5.5 1.4 1.4 0 0 1 6 4Z"/></svg>
+          </a>
+          <button type="button" class="mobile-icon-button" data-callback-modal-open aria-label="Poproś o kontakt" title="Poproś o kontakt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v12H9l-4 4V4Z"/><path d="M8 8h8M8 12h5"/></svg>
+          </button>
         </div>
         <a href="/formularz/" class="nav-cta">Bezpłatna wycena</a>
       </nav>
@@ -84,13 +91,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         Oferujemy usługi sprzątające na terenie całego Śląska. Zajmujemy się sprzątaniem mieszkań i domów, dokładnym czyszczeniem wnętrz oraz myciem okien. Każde zlecenie realizujemy z dbałością o szczegóły, dopasowując zakres prac do potrzeb klienta. Skontaktuj się z nami i otrzymaj indywidualną, bezpłatną wycenę.
       </p>
       <div class="hero-actions">
+        <a href="/mycie-okien/" class="btn btn-ghost mobile-windows-cta">Mycie okien</a>
         <a href="/formularz/" class="btn btn-gold">Przejdź do formularza</a>
         <div class="hero-phone-group">
           <a href="tel:+48516377014" class="btn btn-ghost">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h3l1.4 4-2 1.6a11.5 11.5 0 0 0 5.6 5.6l1.6-2 4 1.4v3a1.4 1.4 0 0 1-1.5 1.4A16 16 0 0 1 4.6 5.5 1.4 1.4 0 0 1 6 4Z"/></svg>
             516 377 014
           </a>
-          <button type="button" class="btn btn-ghost" id="open-callback-modal">
+          <button type="button" class="btn btn-ghost" id="open-callback-modal" data-callback-modal-open>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h3l1.4 4-2 1.6a11.5 11.5 0 0 0 5.6 5.6l1.6-2 4 1.4v3a1.4 1.4 0 0 1-1.5 1.4A16 16 0 0 1 4.6 5.5 1.4 1.4 0 0 1 6 4Z"/></svg>
             Poproś o kontakt
           </button>
@@ -382,10 +390,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="trust-item">
           <span class="trust-number">0</span>
           <span class="trust-label">podwykonawców —<br>sprzątamy sami</span>
-        </div>
-        <div class="trust-item">
-          <span class="trust-number">15%</span>
-          <span class="trust-label">maks. rabat przy<br>pierwszym zleceniu</span>
         </div>
       </div>
 
