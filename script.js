@@ -400,7 +400,7 @@ form.addEventListener('submit', function (e) {
 
 // ===== Modal: "Poproś o kontakt" — zostaw numer telefonu, wysyłka przez Formspree =====
 (function () {
-  const openBtns = Array.prototype.slice.call(document.querySelectorAll('[data-callback-modal-open]'));
+  const openBtns = Array.prototype.slice.call(document.querySelectorAll('[data-callback-modal-open], #open-callback-modal'));
   const overlay = document.getElementById('callback-modal-overlay');
   if (!openBtns.length || !overlay) return;
 
