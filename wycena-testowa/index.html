@@ -57,7 +57,7 @@ function getPriceCategory(area,rooms,baths,kitchens){if(area===100&&baths===2)re
 function getRecurringDiscount(service,frequency){if(!['regularne','dokladne'].includes(service))return 0;if(frequency==='twice')return .10;if(frequency==='weekly')return .15;return 0}
 function makeEstimate(){
  const svc=document.querySelector('[name=service]:checked').value,labels={regularne:'Sprzątanie podstawowe',dokladne:'Sprzątanie gruntowne',poremontowe:'Sprzątanie poremontowe',okna:'Mycie okien'};
- const area=Number(qs.querySelector('[name=area]')?.value||0),rooms=qs.querySelector('[name=rooms]')?.value,baths=Number(qs.querySelector('#baths-count')?.value||1),kitchens=Number(qs.querySelector('#kitchens-count')?.value||1),category=getPriceCategory(area,rooms,baths,kitchens),box=document.querySelector('#estimate');box.replaceChildren();
+ const area=Number(qs.querySelector('[name=area]')?.value||0),rooms=qs.querySelector('[name=rooms]')?.value,baths=parseInt(qs.querySelector('#baths-count')?.value||'1',10)||1,kitchens=parseInt(qs.querySelector('#kitchens-count')?.value||'1',10)||1,category=getPriceCategory(area,rooms,baths,kitchens),box=document.querySelector('#estimate');box.replaceChildren();
  let total=null;
  const selectedAddons=[...qs.querySelectorAll('[name=addons]:checked')].map(x=>x.value);
  const windowCount=svc==='okna'?Number(qs.querySelector('[name=windows]')?.value||0):svc==='dokladne'?Number(qs.querySelector('[name=windows]')?.value||0):svc==='regularne'&&selectedAddons.includes('Okna')?Number(qs.querySelector('[name=addonWindows]')?.value||0):0;
