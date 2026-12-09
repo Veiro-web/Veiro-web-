@@ -425,6 +425,7 @@ form.addEventListener('submit', function (e) {
   }
 
   openBtns.forEach(function (button) { button.addEventListener('click', openModal); });
+  if (new URLSearchParams(window.location.search).get('kontakt') === '1') openModal();
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
   overlay.addEventListener('click', function (e) {
