@@ -65,7 +65,7 @@ function makeEstimate(){
  if(svc==='regularne'&&category){total=category.base;const addonPrices={'Piekarnik':area<=35?50:40,'Lodówka':50,'Wnętrza szafek':category.cabinets,'Góry szafek':category===PRICE_CATEGORIES.studio?100:0,'Balkon':category===PRICE_CATEGORIES.studio?80:50,'Zmywarka':30};selectedAddons.forEach(x=>{total+=addonPrices[x]||0});total+=windowCount*50+balconyDoors*60}
  if(svc==='dokladne'&&category)total=category.full+windowCount*50+balconyDoors*60;
  if(svc==='okna')total=windowCount*50+balconyDoors*60;
- const pets=document.querySelector('[name=pets]:checked')?.value==='Tak';if(total!==null&&pets)total=Math.round(total*1.10);
+ const soilLevel=Number(qs.querySelector('.soil-slider')?.value||2),soilMultiplier=soilLevel===1?.95:soilLevel===3?1.20:1; if(total!==null)total=Math.round(total*soilMultiplier);const pets=document.querySelector('[name=pets]:checked')?.value==='Tak';if(total!==null&&pets)total=Math.round(total*1.10);
  const frequency=qs.querySelector('[name=frequency]')?.value||'once',discountRate=getRecurringDiscount(svc,frequency);
  const low=total===null?null:Math.ceil(total*.8/100)*100,high=total===null?null:Math.ceil(total*1.2/100)*100;
  if(discountRate>0&&total!==null){const lastVisit=Math.round(total*(1-discountRate));const banner=document.createElement('div');banner.className='discount-banner';banner.textContent='Rabat '+Math.round(discountRate*100)+'% przy sprzątaniu cyklicznym — naliczany przy ostatnim sprzątaniu z zestawu. Szacunkowo za ostatnią wizytę: '+Math.round(lastVisit*.8)+'–'+Math.round(lastVisit*1.2)+' zł.';box.append(banner)}
