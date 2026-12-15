@@ -3298,13 +3298,18 @@ section[id] {
     scroll-margin-top: 80px;
   }
 }
-.floating-contact-link {
+.floating-socials {
   position: fixed;
   z-index: 95;
   left: calc(env(safe-area-inset-left, 0px) + 20px);
   bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
-  display: grid;
-  place-items: center;
+}
+
+.floating-socials-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   width: 56px;
   height: 56px;
   border: 1px solid rgba(15, 29, 51, 0.16);
@@ -3312,49 +3317,144 @@ section[id] {
   background: var(--gold-light);
   color: var(--navy);
   box-shadow: 0 8px 24px rgba(7, 15, 28, 0.24);
+  cursor: pointer;
+  list-style: none;
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.floating-contact-link svg {
-  width: 25px;
-  height: 25px;
+.floating-socials-toggle::-webkit-details-marker { display: none; }
+.floating-socials-toggle::marker { content: ""; }
+
+.floating-socials-toggle .social-mark {
+  width: 21px;
+  height: 21px;
 }
 
-.floating-contact-link:hover {
+.social-mark-facebook { color: #1877f2; }
+.social-mark-instagram { color: #c13584; stroke: currentColor; stroke-width: 1.8; }
+.social-mark-instagram .instagram-dot { fill: currentColor; stroke: none; }
+
+.floating-socials-toggle:hover,
+.floating-socials[open] .floating-socials-toggle {
   background: var(--navy);
   color: var(--gold-light);
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(7, 15, 28, 0.3);
 }
 
-.floating-contact-link:focus-visible {
+.floating-socials-toggle:hover .social-mark-facebook,
+.floating-socials[open] .social-mark-facebook { color: #78aaff; }
+.floating-socials-toggle:hover .social-mark-instagram,
+.floating-socials[open] .social-mark-instagram { color: #f3a5cd; }
+
+.floating-socials-toggle:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 3px;
 }
 
+.floating-socials-panel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  display: grid;
+  gap: 6px;
+  width: 210px;
+  padding: 12px;
+  border: 1px solid rgba(15, 29, 51, 0.12);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 14px 36px rgba(7, 15, 28, 0.2);
+}
+
+.floating-socials-panel p {
+  margin: 0 0 3px;
+  padding: 0 5px;
+  color: #667085;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.floating-socials-panel a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px;
+  border-radius: 9px;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+
+.floating-socials-panel a:hover,
+.floating-socials-panel a:focus-visible {
+  background: #f4f1e9;
+}
+
+.floating-socials-panel a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.social-link-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  border-radius: 9px;
+  color: #fff;
+}
+
+.social-link-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.social-link-facebook { background: #1877f2; }
+.social-link-instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 65%, #285aeb 90%);
+}
+
+.social-link-instagram svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.social-link-instagram .instagram-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
 @media (max-width: 720px) {
-  .floating-contact-link {
+  .floating-socials {
     left: calc(env(safe-area-inset-left, 0px) + 16px);
     bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  }
+
+  .floating-socials-toggle {
     width: 54px;
     height: 54px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floating-contact-link {
+  .floating-socials-toggle,
+  .floating-socials-panel a {
     transition: none;
   }
 }
 
-
-/* Kiedy baner cookies jest otwarty, trzymaj skrót kontaktowy nad nim. */
-html.cc-active .floating-contact-link {
+/* Kiedy baner cookies jest otwarty, trzymaj skrót sociali nad nim. */
+html.cc-active .floating-socials {
   bottom: calc(env(safe-area-inset-bottom, 0px) + 240px);
 }
 
 @media (max-width: 720px) {
-  html.cc-active .floating-contact-link {
+  html.cc-active .floating-socials {
     bottom: calc(env(safe-area-inset-bottom, 0px) + 300px);
   }
 }
