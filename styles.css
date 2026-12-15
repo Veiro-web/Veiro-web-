@@ -1493,6 +1493,42 @@ section[id] {
   margin-top: 6px;
 }
 
+.reviews-source {
+  display: flex;
+  justify-content: center;
+  margin: 14px 0 34px;
+}
+
+.reviews-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.reviews-source-link:hover {
+  border-color: var(--gold);
+  background: var(--white);
+  transform: translateY(-1px);
+}
+
+.reviews-source-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.reviews-source-link span {
+  color: var(--gold);
+  font-size: 0.95rem;
+}
+
 .carousel-nav-btn {
   width: 42px;
   height: 42px;
