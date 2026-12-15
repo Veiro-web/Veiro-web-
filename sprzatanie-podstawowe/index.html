@@ -245,11 +245,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </footer>
 
   <script src="/common.js"></script>
-  <a class="floating-contact-link" href="/formularz/" aria-label="Przejdź do formularza kontaktowego" title="Formularz kontaktowy">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="5" y="3.5" width="14" height="17" rx="2"/>
-      <path d="M9 8h6M9 12h6M9 16h3.5"/>
-    </svg>
-  </a>
+  <details class="floating-socials">
+    <summary class="floating-socials-toggle" aria-label="Otwórz profile społecznościowe" title="Nasze profile społecznościowe">
+      <svg class="social-mark social-mark-facebook" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.8v8h3.7z"/></svg>
+      <svg class="social-mark social-mark-instagram" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle class="instagram-dot" cx="17.7" cy="6.5" r="1"/></svg>
+    </summary>
+    <div class="floating-socials-panel" aria-label="Profile społecznościowe">
+      <p>Obserwuj nas</p>
+      <a href="https://www.facebook.com/Mgr.Sprzatania" target="_blank" rel="noopener noreferrer" aria-label="Otwórz profil Mgr. Sprzątania na Facebooku">
+        <span class="social-link-icon social-link-facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.8v8h3.7z"/></svg></span>
+        <span>Facebook</span>
+      </a>
+      <a href="https://www.instagram.com/mgr.sprzatania/" target="_blank" rel="noopener noreferrer" aria-label="Otwórz profil Mgr. Sprzątania na Instagramie">
+        <span class="social-link-icon social-link-instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle class="instagram-dot" cx="17.7" cy="6.5" r="1"/></svg></span>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </details>
 </body>
 </html>
