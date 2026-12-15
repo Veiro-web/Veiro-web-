@@ -13,8 +13,99 @@
 .form-header-actions a,.form-header-actions button{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(201,162,75,.75);border-radius:10px;background:#0b1729;color:#e4c778;text-decoration:none;cursor:pointer}
 .form-header-actions svg{width:21px;height:21px}
 .form-header-actions a:focus-visible,.form-header-actions button:focus-visible{outline:3px solid #e4c778;outline-offset:2px}
-.home-fab{position:fixed;z-index:20;left:calc(env(safe-area-inset-left,0px) + 18px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:56px;height:56px;display:grid;place-items:center;border:1px solid rgba(15,29,51,.16);border-radius:50%;background:#e4c778;color:#0b1729;box-shadow:0 8px 24px rgba(7,15,28,.24);text-decoration:none}
-.home-fab svg{width:25px;height:25px}
+.floating-socials {
+  position: fixed;
+  z-index: 95;
+  left: calc(env(safe-area-inset-left, 0px) + 20px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.floating-social-link {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 14px;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(7,15,28,.26);
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.floating-social-link svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+
+.floating-social-link-facebook { background: #0866ff; }
+
+.floating-social-link-instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 65%, #285aeb 90%);
+}
+
+.floating-social-link-instagram svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.floating-social-link-instagram .instagram-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.floating-social-link:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(7,15,28,.32);
+}
+
+.floating-social-link:focus-visible {
+  outline: 3px solid var(--gold-light, #e4c778);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .floating-socials {
+    left: calc(env(safe-area-inset-left, 0px) + 16px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    gap: 8px;
+  }
+
+  .floating-social-link {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .floating-social-link svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-social-link { transition: none; }
+}
+
+/* Kiedy baner cookies jest otwarty, trzymaj skróty sociali nad nim. */
+html.cc-active .floating-socials {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 240px);
+}
+
+@media (max-width: 720px) {
+  html.cc-active .floating-socials {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 300px);
+  }
+}
+
+
+
 .heading{margin-top:0}
 .callback-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;background:rgba(7,15,28,.68)}
 .callback-overlay[hidden]{display:none}
@@ -37,7 +128,14 @@
 <button type="button" class="form-icon-button" id="open-form-callback" aria-label="Poproś o kontakt" title="Poproś o kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v12H9l-4 4V4Z"/><path d="M8 8h8M8 12h5"/></svg></button>
 </nav></header>
 
-<a class="home-fab" href="/" aria-label="Wróć na stronę główną" title="Strona główna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></a>
+  <div class="floating-socials" aria-label="Nasze profile społecznościowe">
+    <a class="floating-social-link floating-social-link-facebook" href="https://www.facebook.com/Mgr.Sprzatania" target="_blank" rel="noopener noreferrer" aria-label="Facebook — Mgr. Sprzątania" title="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.8v8h3.7z"/></svg>
+    </a>
+    <a class="floating-social-link floating-social-link-instagram" href="https://www.instagram.com/mgr.sprzatania/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — Mgr. Sprzątania" title="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle class="instagram-dot" cx="17.7" cy="6.5" r="1"/></svg>
+    </a>
+  </div>
 <main class="wrap"><section class="card">
 <h1 class="heading">Sprawdź wstępną wycenę</h1><p class="intro">Odpowiedz na kilka krótkich pytań. Na końcu podamy orientacyjny koszt i skontaktujemy się, aby potwierdzić szczegóły.</p>
 <div class="progress"><span id="bar"></span></div><div class="steps"><span data-n="1" class="active">Usługa</span><span data-n="2">Szczegóły</span><span data-n="3">Lokalizacja</span><span data-n="4">Wycena</span></div><div id="service-reminder" class="selected-service hidden" aria-live="polite"></div>
